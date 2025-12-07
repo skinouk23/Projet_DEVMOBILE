@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1A1A2E"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- En-tête du jeu -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="20dp">
+
+            <Button
+                android:id="@+id/btn_back"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="←"
+                android:textSize="24sp"
+                android:background="@drawable/button_rounded"
+                android:layout_marginEnd="16dp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="XO GAME"
+                android:textSize="28sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <Button
+                android:id="@+id/btn_reset"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔄"
+                android:textSize="24sp"
+                android:background="@drawable/button_rounded" />
+        </LinearLayout>
+
+        <!-- Affichage du tour -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_player_turn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="#30FF4081">
+
+            <TextView
+                android:id="@+id/tv_player_turn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:text="Tour: Joueur X (❌)"
+                android:textSize="20sp"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:gravity="center" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Grille de jeu -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginBottom="30dp">
+
+            <!-- Ligne 1 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_00"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:textSize="40sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/cell_border"
+                    android:layout_margin="2dp" />
+
+                <Button
+                    android:id="@+id/btn_01"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:textSize="40sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/cell_border"
+                    android:layout_margin="2dp" />
+
+                <Button
+                    android:id="@+id/btn_02"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:textSize="40sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/cell_border"
+                    android:layout_margin="2dp" />
+            </LinearLayout>
+
+            <!-- Ligne 2 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_10"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:textSize="40sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/cell_border"
+                    android:layout_margin="2dp" />
+
+                <Button
+                    android:id="@+id/btn_11"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:textSize="40sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/cell_border"
+                    android:layout_margin="2dp" />
+
+                <Button
+                    android:id="@+id/btn_12"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:textSize="40sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/cell_border"
+                    android:layout_margin="2dp" />
+            </LinearLayout>
+
+            <!-- Ligne 3 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_20"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:textSize="40sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/cell_border"
+                    android:layout_margin="2dp" />
+
+                <Button
+                    android:id="@+id/btn_21"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:textSize="40sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/cell_border"
+                    android:layout_margin="2dp" />
+
+                <Button
+                    android:id="@+id/btn_22"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:textSize="40sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/cell_border"
+                    android:layout_margin="2dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Boutons de navigation -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="20dp"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/btn_settings"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="⚙️"
+                android:textSize="20sp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/button_rounded"
+                android:onClick="onSettingsClick" />
+
+            <Button
+                android:id="@+id/btn_scores"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="📊"
+                android:textSize="20sp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/button_rounded"
+                android:onClick="onScoresClick" />
+        </LinearLayout>
+
+        <!-- Résultat Full Screen (overlay) -->
+        <FrameLayout
+            android:id="@+id/fullscreen_result_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#80000000"
+            android:visibility="gone"
+            android:padding="20dp">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="8dp"
+                app:cardBackgroundColor="#2A2A3E">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <!-- Icône de résultat -->
+                    <TextView
+                        android:id="@+id/tv_result_icon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🏆"
+                        android:textSize="80sp"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Titre du résultat -->
+                    <TextView
+                        android:id="@+id/tv_result_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="VICTOIRE !"
+                        android:textSize="32sp"
+                        android:textColor="#FF4081"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:layout_marginBottom="8dp" />
+
+                    <!-- Message du résultat -->
+                    <TextView
+                        android:id="@+id/tv_result_message"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Joueur X remporte la partie !"
+                        android:textSize="18sp"
+                        android:textColor="#FFFFFF"
+                        android:gravity="center"
+                        android:layout_marginBottom="24dp" />
+
+                    <!-- Détails de la partie -->
+                    <TextView
+                        android:id="@+id/tv_players"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="❌ Joueur X   vs   ⭕ Joueur O"
+                        android:textSize="16sp"
+                        android:textColor="#CCCCCC"
+                        android:gravity="center"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:id="@+id/tv_date_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="📅 01/01/2024 - 12:00"
+                        android:textSize="14sp"
+                        android:textColor="#AAAAAA"
+                        android:gravity="center"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:id="@+id/tv_duration"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="⏱️ Durée: 00:45"
+                        android:textSize="14sp"
+                        android:textColor="#AAAAAA"
+                        android:gravity="center"
+                        android:layout_marginBottom="32dp" />
+
+                    <!-- Boutons d'action -->
+                    <Button
+                        android:id="@+id/btn_replay"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="🔄 REJOUER"
+                        android:textSize="16sp"
+                        android:textColor="#FFFFFF"
+                        android:background="#4CAF50"
+                        android:layout_marginBottom="12dp"
+                        android:padding="16dp" />
+
+                    <Button
+                        android:id="@+id/btn_view_scores"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="📊 VOIR LES SCORES"
+                        android:textSize="16sp"
+                        android:textColor="#FFFFFF"
+                        android:background="#2196F3"
+                        android:layout_marginBottom="12dp"
+                        android:padding="16dp" />
+
+                    <Button
+                        android:id="@+id/btn_close_result"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="✕ FERMER"
+                        android:textSize="16sp"
+                        android:textColor="#FFFFFF"
+                        android:background="#757575"
+                        android:layout_marginBottom="12dp"
+                        android:padding="16dp" />
+
+                    <Button
+                        android:id="@+id/btn_main_menu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="🏠 MENU PRINCIPAL"
+                        android:textSize="16sp"
+                        android:textColor="#FFFFFF"
+                        android:background="#9C27B0"
+                        android:padding="16dp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </FrameLayout>
+    </LinearLayout>
+</ScrollView>
